@@ -1,6 +1,9 @@
 # QNAP beta for HACS
 
-**Test release 3.3.0-beta.2** for Home Assistant 2025.3.0 or newer.
+**Test release 3.3.0-beta.3** for Home Assistant 2025.3.0 or newer.
+
+This beta keeps the component behavior from beta.2 and updates the
+documentation, release version, and source provenance.
 
 This fork distributes the assisted native Wake on LAN integration from
 `5eac8b510e648c3fe932c952e4c09fcb6645f270` and the exact client candidate
@@ -13,7 +16,7 @@ The library and integration contribution branches keep their own history.
 2. In **HACS → menu → Custom repositories**, add
    `https://github.com/AVidal88/qnap-home-assistant` as **Integration**.
 3. Open **QNAP (AVidal88 beta)** and **Download / Redownload**. Expand
-   **Need a different version?**, choose a release and select **3.3.0-beta.2**
+   **Need a different version?**, choose a release and select **3.3.0-beta.3**
    before confirming. Some HACS versions also offer **Show beta versions**.
    If the initial version field shows a commit hash, change it to this beta.
 4. Restart **Home Assistant**. Keep an existing QNAP configuration entry, or add
@@ -47,10 +50,9 @@ Use **Update information** in the fork's HACS menu, then **Download / Redownload
 and select the next beta. Keep prereleases visible while following this channel.
 Restart Home Assistant after changing the installed version.
 
-For rollback within this fork, select **3.3.0-beta.1** in Download / Redownload
-and restart HA. To return to upstream,
-remove the fork through HACS, download `disforw/qnap`, and restart HA. The normal
-HA backup remains another recovery option. Keep the QNAP configuration entry.
+Use your Home Assistant backup if you need to restore an earlier installation.
+To return to upstream, remove the fork through HACS, download `disforw/qnap`,
+and restart HA. Keep the QNAP configuration entry.
 Native WOL entries created with consent retain their settings and can be managed
 individually in Devices & services.
 
@@ -129,6 +131,3 @@ The included Python SDK retains its own original
 [MIT license and copyright notice](custom_components/qnap/_vendor/qnap_client/LICENSE).
 The generic NAS icon has separate Apache-2.0 terms and source attribution in
 [the brand notice](custom_components/qnap/brand/NOTICE.txt).
-
-The original `3.3.0-beta.1` tag and release assets preserve that trial's package.
-This beta includes the subsequent publication metadata and local brand assets.

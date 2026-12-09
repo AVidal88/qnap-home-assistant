@@ -1,11 +1,9 @@
 # Isolated development testing
 
-For the current coordinated live trial, use the [development bundle's short
-installation guide](quick-install.md). The bundle carries the exact client
-candidate and can be copied into the chosen HA instance with a folder backup
-for rollback. The historical test matrix and optional workbench below remain
-available as reference. Preparing another environment is outside the current
-delivery unless installation reveals a concrete dependency.
+For the published beta, follow the [HACS installation
+instructions](../README.md#install-through-hacs). This page covers separate
+developer testing and the historical test matrix. The
+[development bundle guide](quick-install.md) is for a manually built ZIP.
 
 This procedure prepares a separate Home Assistant test instance. Execution of
 the installation, account setup and real device actions requires coordination
@@ -28,16 +26,15 @@ remain under the owner's control.
 
 ### Live HA shutdown observation, 2026-11-16
 
-The owner reported a shutdown press using the HACS release `3.3.0-beta.1`,
-distribution `2b19c95`, on the QNAP NAS with QTS 5.2.11.3661. QTS logged shutdown
+The owner reported a shutdown press using the earlier HACS beta
+`3.3.0-beta.1` on the QNAP NAS with QTS 5.2.11.3661. QTS logged shutdown
 starting at 16:03:21 and Network & Virtual Switch stopping at 16:03:32.
 At the next startup it logged an improper previous shutdown at 16:08:30,
 followed by system startup at 16:08:31. The cause of that startup remains
 unresolved. This HA trial records shutdown initiation and an improper closure
 detected at the next boot. The earlier Python trials retain separate evidence.
 
-The public release ZIP was downloaded again and matched SHA256
-`977c9f70f6c7c6e994dd0f0037021e61c1e16e98c1e5cc76ca76ec98c34fe38c`.
+The archived package checksum was verified at the time of the incident.
 Its vendored SDK matches `5224db5`. The power POST construction matches the
 earlier Python snapshot and the official frontend. The examined normal
 shutdown path has browser-local preparation and continued access polling.

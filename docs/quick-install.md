@@ -1,5 +1,9 @@
 # Install the development bundle
 
+For the released beta, use the [HACS installation
+instructions](../README.md#install-through-hacs). The steps below are for the
+separately built development bundle.
+
 This development ZIP contains the assisted WOL integration and the exact
 `qnap-client` candidate `5224db5c3029065459c5b3b33414771246827d79`.
 Its `SOURCE.json` records the integration revision and source fingerprints.

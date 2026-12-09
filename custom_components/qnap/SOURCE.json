@@ -1,16 +1,16 @@
 {
   "artifact": "QNAP HACS beta",
-  "version": "3.3.0-beta.2",
+  "version": "3.3.0-beta.3",
   "integration_source_revision": "5eac8b510e648c3fe932c952e4c09fcb6645f270",
   "client_revision": "5224db5c3029065459c5b3b33414771246827d79",
   "client_namespace": "custom_components.qnap._vendor.qnap_client",
   "client_source_sha256": {
+    "LICENSE": "77b5a9adf7183fd86cb687df012114743fa90bff3fdef6040c2c02376ec6b806",
     "qnap_client/__init__.py": "26267c80dc9e4862c13a2c21ba05db05bb087db26cfa1edd6b1fc0f4fafe9bf3",
     "qnap_client/client.py": "f859c066d77b3bcbebba369240fad5c0c3bf81cfb670940718adb5a340e7471b",
     "qnap_client/container_station.py": "04ea010bc30c67f2295deadfb3a0336c939ce227a6b7c0fe9996b1d7e9b4e24b",
     "qnap_client/exceptions.py": "65f642c901aef4c8457300bd3644630fa3f4ea082c2daff83c8e679ec886ce42",
-    "qnap_client/models.py": "59c5bcb88fdde5d9d20fea5230a6a3a5f517e46e382ba46dc0ec5346348af01b",
-    "LICENSE": "77b5a9adf7183fd86cb687df012114743fa90bff3fdef6040c2c02376ec6b806"
+    "qnap_client/models.py": "59c5bcb88fdde5d9d20fea5230a6a3a5f517e46e382ba46dc0ec5346348af01b"
   },
   "component_files_sha256": {
     "LICENSE": "4dc04a667c0a86e1b72d30016fd11bd05978078a9ae9796e3d116ed19c8bc1ff",
@@ -32,7 +32,7 @@
     "config_flow.py": "6cde7c8f3bb492ff01b1776d246987fd7f445ce1734ca5948ff8f16646cf2081",
     "const.py": "a4efe254beaaf7e85c0123671485c2445b05bdefde944722a0cf4d7ded5121ae",
     "coordinator.py": "8c7561e35ab88499cf01f2044436523efc628bc4a3618524634bd644c5f989f4",
-    "manifest.json": "74971a39497c51cc52c6a7957328eadbfef8486f2d4a2b98b606a88904599c17",
+    "manifest.json": "e2cf2baf53bc81b73f6dd3a177676af399da673ec1514951b17e4d3fad9d919a",
     "sensor.py": "cfc7c7d3f4abc3512eefbca89a730269a0e3818e9d81d290f7e8866ea5a1080f",
     "strings.json": "051d4078a48a8f2e34ed28bd85e5857382569bc4a8392369d14aef459992b0ee",
     "switch.py": "05f0b3b026df5ae44bc5cf3094421105bdf32699b23672f6d7441405a6dc7f9a",
