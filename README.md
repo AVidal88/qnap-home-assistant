@@ -69,6 +69,23 @@ Most per-device sensors (drives, volumes, network interfaces) are **disabled by 
 
 Per-NIC sensors are created for each network interface reported by the NAS. Per-drive and per-volume sensors are similarly created for each drive and volume.
 
+### Power buttons
+
+- **Power on** presses the associated [Wake on LAN buttons](https://www.home-assistant.io/integrations/wake_on_lan/) in Home Assistant. It is available when all selected native targets are available and QTS monitoring cannot confirm the NAS is online. Saved associations also work after Home Assistant starts while the NAS is offline.
+- **Shut down** and **Reboot** request one action through the authenticated QTS API. They follow the availability of QTS monitoring. QTS can acknowledge an action before the NAS finishes it. If the outcome is unknown, check the NAS before pressing again. Power requests have no automatic retries.
+
+Enable Wake on LAN on a supported NAS port first. During QNAP setup or later
+in **Options**, confirm the physical MAC addresses suggested by QTS, enter
+other addresses manually, or select existing native Wake on LAN buttons.
+The assistant reuses matching native entries. To add a missing one, review
+its broadcast address and port and confirm creation for that interface.
+Native entries keep their network settings.
+
+QTS can report virtual or aggregated interfaces. Confirm which physical MAC
+can receive a wake packet on your network. You can skip Wake on LAN setup
+and return to it in **Options**, even while QTS is offline. Home Assistant
+sends a wake packet only when a button is pressed.
+
 ### Firmware Update
 
 The integration registers a **firmware update entity** that appears in HA's native update dashboard (**Settings → Updates**). When QNAP releases new firmware, the entity changes state and you can be notified via standard HA update notifications. The entity is **read-only** — it tells you an update is available, but firmware installation must be done through the QNAP web UI.
@@ -87,7 +104,10 @@ Container switches use the Container Station v3 API (QTS Bearer token auth for r
 
 The integration supports Home Assistant's built-in diagnostics download (**Settings → Devices & Services → QNAP → ⋮ → Download diagnostics**). It includes the config entry's settings, whether the last coordinator update succeeded, and the cached NAS data (system info, CPU, memory, network interfaces, drives, volumes, firmware, fans, external drives, and Container Station containers) — useful when reporting a bug or a missing/incorrect sensor.
 
-Host, username, password, IP addresses, MAC addresses, and serial numbers are redacted before the file is generated.
+The QNAP payload redacts credentials, addresses, subnet masks, serial numbers,
+hardware models, names, container IDs and image references, and identifying Wake
+on LAN options. Home Assistant adds its own metadata and filename. Review both
+for identifying details before sharing a download.
 
 ## ⚠️ Known Limitations
 

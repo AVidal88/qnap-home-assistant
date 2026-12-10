@@ -9,14 +9,29 @@ from homeassistant.components.diagnostics import async_redact_data
 from homeassistant.const import CONF_HOST, CONF_PASSWORD, CONF_USERNAME
 from homeassistant.core import HomeAssistant
 
+from .const import (
+    CONF_WOL_CANDIDATES,
+    CONF_WOL_ENTITIES,
+    CONF_WOL_ENTRY_IDS,
+    CONF_WOL_MACS,
+)
 from .coordinator import QnapConfigEntry
 
 TO_REDACT = {
     CONF_HOST,
     CONF_PASSWORD,
     CONF_USERNAME,
+    CONF_WOL_CANDIDATES,
+    CONF_WOL_ENTITIES,
+    CONF_WOL_ENTRY_IDS,
+    CONF_WOL_MACS,
+    "id",
+    "image",
     "ip",
     "mac",
+    "mask",
+    "model",
+    "name",
     "serial_number",
 }
 
@@ -25,8 +40,8 @@ async def async_get_config_entry_diagnostics(
     hass: HomeAssistant, entry: QnapConfigEntry
 ) -> dict[str, Any]:
     """Return diagnostics for a config entry."""
-    # entry.runtime_data is only set once the coordinator's first refresh
-    # succeeds, so a failed/incomplete setup leaves it unset.
+    # Incomplete setup may leave runtime_data unset. An entry loaded for wake
+    # while its NAS is offline may have a coordinator without cached data.
     coordinator = getattr(entry, "runtime_data", None)
 
     data: dict[str, Any] | None = None
